@@ -195,7 +195,9 @@ class InstallERP extends Command
     {
         $this->info('⚙️ Running database seeders...');
 
-        Artisan::call('db:seed', [], $this->getOutput());
+        Artisan::call('db:seed', [
+            '--force' => true,
+        ], $this->getOutput());
 
         $this->info('✅ Seeders completed successfully.');
     }

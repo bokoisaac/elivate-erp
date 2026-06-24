@@ -335,6 +335,7 @@ class InstallCommand extends Command
         foreach ($this->package->seederClasses as $seeder) {
             $this->call('db:seed', [
                 '--class' => $seeder,
+                '--force' => true,
             ]);
         }
 
